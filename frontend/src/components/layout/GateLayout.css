@@ -1,0 +1,2 @@
+.gl { min-height: 100dvh; max-width: 640px; margin-inline: auto; background: var(--paper); border-inline: 0 solid var(--ink); }
+@media (min-width: 700px) { .gl { border-inline-width: 2px; } }

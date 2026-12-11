@@ -1,0 +1,138 @@
+/* classes here start with "bk" (Bookings) */
+.bk-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 18px;
+  border: var(--border);
+}
+.bk-stats button {
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--paper);
+  border: 0;
+  border-right: var(--border);
+  border-bottom: var(--border);
+  margin: 0 -2px -2px 0;
+  transition: background 0.12s;
+}
+.bk-stats button:hover:not(.is-on) {
+  background: var(--ash);
+}
+.bk-stats button.is-on {
+  background: var(--lime);
+}
+.bk-stats small {
+  display: block;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.bk-stats b {
+  display: block;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  line-height: 1.1;
+}
+
+.bk .adm-table {
+  border-top: 0;
+}
+.bk tr.is-picked > td {
+  background: #f6ffc2;
+}
+.bk-more {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 32px;
+  margin-left: auto;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.bk-more:hover,
+.bk-more[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--lime);
+}
+.bk-open > td {
+  background: var(--ash) !important;
+  border-bottom: 2px solid var(--ink);
+  animation: bk-in 0.2s ease-out;
+}
+@keyframes bk-in {
+  from {
+    opacity: 0;
+  }
+}
+.bk-open__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.bk-open__in > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bk-in {
+  color: #2f5d00;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.bk-confirm {
+  animation: bk-in 0.2s;
+}
+
+.bk-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.bk-pager nav {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.bk-pager nav button {
+  min-width: 42px;
+  height: 40px;
+  background: var(--paper);
+  border: var(--border);
+  font-size: 14px;
+}
+.bk-pager nav button:hover:not(.is-on) {
+  background: var(--lime);
+}
+.bk-pager nav button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bk-pager label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+.bk-pager .adm-select {
+  width: 84px;
+  height: 40px;
+  border: var(--border);
+}
+.bk-sel {
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-right: auto;
+}
+@media (min-width: 700px) {
+  .bk-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .bk-stats button:first-child {
+  }
+}

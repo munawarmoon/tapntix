@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -44,4 +44,17 @@ export function useNow(every = 1000) {
     return () => clearInterval(t)
   }, [every])
   return now
+}
+
+/** Tiny toast helper: const [msg, show] = useToast(); <Toast message={msg} /> */
+export function useToast(ms = 2600) {
+  const [msg, setMsg] = useState('')
+  const timer = useRef()
+  const show = useCallback((m) => {
+    setMsg(m)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setMsg(''), ms)
+  }, [ms])
+  useEffect(() => () => clearTimeout(timer.current), [])
+  return [msg, show]
 }

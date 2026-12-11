@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../ui/Icon.jsx'
+import { useAuth } from '../../context/AuthContext.jsx'
 import { CITIES } from '../../data/mockEvents.js'
 import './Navbar.css'
 
@@ -9,17 +10,30 @@ const LINKS = [
   { to: '/events?category=concerts', label: 'Concerts' },
   { to: '/events?category=comedy', label: 'Comedy' },
   { to: '/events?category=sports', label: 'Sports' },
+  { to: '/my-tickets', label: 'My Tickets' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
+  const [menu, setMenu] = useState(false)
+  const { user, logout } = useAuth()
+  const menuRef = useRef(null)
   const inputRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
 
   // close mobile menu when the route changes
-  useEffect(() => setOpen(false), [location.pathname, location.search])
+  useEffect(() => { setOpen(false); setMenu(false) }, [location.pathname, location.search])
+
+  // close the user menu on outside click or Escape
+  useEffect(() => {
+    if (!menu) return undefined
+    const away = (e) => { if (e.type === 'keydown' ? e.key === 'Escape' : !menuRef.current?.contains(e.target)) setMenu(false) }
+    document.addEventListener('mousedown', away)
+    document.addEventListener('keydown', away)
+    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', away) }
+  }, [menu])
 
   // Ctrl/Cmd + K focuses search
   useEffect(() => {
@@ -80,7 +94,24 @@ export default function Navbar() {
           </select>
         </label>
 
-        <button type="button" className="nav__signin">Sign in</button>
+        {user ? (
+          <div className="nav__user" ref={menuRef}>
+            <button type="button" className="nav__chip" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+              <span className="nav__avatar" aria-hidden="true">{user.name[0]}</span>
+              <b>{user.name.split(' ')[0]}</b>
+              <Icon name="chev" size={14} strokeWidth={3} />
+            </button>
+            {menu && (
+              <ul className="nav__menu" role="menu">
+                <li role="none"><Link role="menuitem" to="/my-tickets">My tickets</Link></li>
+                {user.role === 'admin' && <li role="none"><Link role="menuitem" to="/admin">Backstage</Link></li>}
+                <li role="none"><button role="menuitem" type="button" onClick={logout}><Icon name="logout" size={16} /> Log out</button></li>
+              </ul>
+            )}
+          </div>
+        ) : (
+          <Link to="/login" className="nav__signin">Sign in</Link>
+        )}
 
         <button
           type="button"
@@ -99,14 +130,15 @@ export default function Navbar() {
           <Icon name="search" size={18} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search events" aria-label="Search events" />
         </form>
-        {[...LINKS, { to: '/events', label: 'My Tickets', soon: true }].map((l) =>
-          l.soon ? (
-            <span key={l.label} className="nav__panel-link nav__panel-link--soon">{l.label} <small>soon</small></span>
-          ) : (
-            <Link key={l.label} to={l.to} className="nav__panel-link">{l.label}</Link>
-          ),
+        {LINKS.map((l) => (
+          <Link key={l.label} to={l.to} className="nav__panel-link">{l.label}</Link>
+        ))}
+        {user?.role === 'admin' && <Link to="/admin" className="nav__panel-link">Backstage</Link>}
+        {user ? (
+          <button type="button" className="nav__signin nav__signin--panel" onClick={logout}>Log out ({user.name.split(' ')[0]})</button>
+        ) : (
+          <Link to="/login" className="nav__signin nav__signin--panel">Sign in</Link>
         )}
-        <button type="button" className="nav__signin nav__signin--panel">Sign in</button>
       </div>
     </header>
   )

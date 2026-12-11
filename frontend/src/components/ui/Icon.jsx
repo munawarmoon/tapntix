@@ -27,6 +27,17 @@ const PATHS = {
   plusbox: <><rect x="3" y="3" width="18" height="18" /><path d="M12 8v8M8 12h8" /></>,
   minusbox: <><rect x="3" y="3" width="18" height="18" /><path d="M8 12h8" /></>,
   card: <><rect x="2" y="5" width="20" height="14" /><path d="M2 10h20M6 15h4" /></>,
+  eye: <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
+  eyeoff: <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /><path d="M3 3l18 18" /></>,
+  flash: <path d="M13 2 4 14h7l-1 8 9-12h-7z" />,
+  camera: <><path d="M3 7h4l2-3h6l2 3h4v13H3z" /><circle cx="12" cy="13" r="4" /></>,
+  download: <path d="M12 3v12M6 10l6 6 6-6M4 21h16" />,
+  upload: <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />,
+  trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6" />,
+  edit: <path d="M4 20h4L19 9l-4-4L4 16z" />,
+  logout: <path d="M9 4H4v16h5M16 8l5 4-5 4M21 12H9" />,
+  chev: <path d="M6 9l6 6 6-6" />,
+  more: <><circle cx="5" cy="12" r="1.6" fill="currentColor" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><circle cx="19" cy="12" r="1.6" fill="currentColor" /></>,
 }
 
 export default function Icon({ name, size = 22, strokeWidth = 2, fill = 'none', className }) {

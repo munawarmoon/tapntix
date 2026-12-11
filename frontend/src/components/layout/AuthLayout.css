@@ -1,0 +1,8 @@
+.aul { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+.aul > main { flex: 1; display: flex; flex-direction: column; }
+.aul__bar { display: flex; align-items: center; justify-content: space-between; margin: 12px var(--pad) 0; padding: 0 16px; height: 52px; background: var(--ink); color: var(--paper); border: 2px solid var(--lime); }
+.aul__logo { font-weight: 700; font-size: 22px; letter-spacing: .24em; }
+.aul__logo span { color: var(--lime); }
+.aul__back { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; text-transform: uppercase; }
+.aul__back:hover { color: var(--lime); }
+.flip { transform: scaleX(-1); }

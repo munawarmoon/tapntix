@@ -1,0 +1,2 @@
+.toast { position: fixed; z-index: 200; left: 50%; bottom: 96px; max-width: calc(100vw - 32px); padding: 12px 20px; background: var(--ink); color: var(--lime); border: 2px solid var(--lime); box-shadow: 5px 5px 0 var(--lime); font-weight: 700; font-size: 14px; text-transform: uppercase; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; }

@@ -1,0 +1,64 @@
+/* classes here start with "chk" */
+.chk-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+  grid-template-columns: 1fr;
+}
+.chk-card {
+  animation: chk-in 0.5s calc(var(--i) * 70ms) cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
+}
+@keyframes chk-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.chk-card__body {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.chk-card__body > p {
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.chk-card__num b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.chk-card__num span {
+  margin-left: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.chk-meter {
+  height: 12px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+.chk-meter i {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  transform-origin: left;
+  animation: chk-fill 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes chk-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (min-width: 700px) {
+  .chk-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1100px) {
+  .chk-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

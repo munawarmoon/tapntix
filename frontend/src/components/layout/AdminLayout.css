@@ -21,3 +21,14 @@
   .al__new, .al__user { display: inline-flex; }
   .al__burger { display: none; }
 }
+
+a.al__new { text-decoration: none; }
+a.al__new:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--paper); }
+.al__new { cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.al__out { display: none; width: 40px; height: 40px; place-items: center; background: none; border: 1.5px solid var(--paper); color: var(--paper); }
+.al__out:hover { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+@media (min-width: 1000px) { .al__out { display: grid; } }
+.al__nav.is-open::after { content: ''; }
+.al__navout { display: none; text-align: left; background: none; border: 0; color: var(--lime); font-family: var(--font-display); font-weight: 500; text-transform: uppercase; }
+.al__nav.is-open .al__navout { display: block; font-size: 20px; padding: 12px 0; }
+@media (min-width: 1000px) { .al__nav.is-open .al__navout { display: none; } }
