@@ -6,7 +6,9 @@ import './AuthLayout.css'
 /** Minimal frame for login / register / admin login. */
 export default function AuthLayout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return (
     <div className="aul">
       <header className="aul__bar on-dark">

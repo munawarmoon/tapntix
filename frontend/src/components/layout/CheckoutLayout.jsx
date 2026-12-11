@@ -6,7 +6,9 @@ import './CheckoutLayout.css'
 /** Distraction-free layout for checkout + payment pages (no nav, no footer). */
 export default function CheckoutLayout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="cl">
