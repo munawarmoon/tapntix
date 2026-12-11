@@ -1,0 +1,73 @@
+/* ---------- grid card ---------- */
+.ecard { position: relative; display: flex; flex-direction: column; background: var(--paper); border: var(--border); transition: transform .12s, box-shadow .12s; }
+.ecard:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-lime), 6px 6px 0 2px var(--ink); }
+.ecard__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--border); }
+.ecard__flag { position: absolute; top: 0; right: 0; background: var(--lime); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-left: var(--border); border-bottom: var(--border); }
+.ecard__ribbon {
+  position: absolute; top: 22px; right: -42px; width: 160px; text-align: center; transform: rotate(40deg);
+  background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 0;
+}
+.ecard__body { padding: 12px 14px 12px; display: flex; flex-direction: column; flex: 1; }
+.ecard__date { font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.ecard__title { font-family: var(--font-mono); font-weight: 700; font-size: 19px; line-height: 1.2; margin: 4px 0 2px; }
+.ecard__venue { font-size: 13px; color: var(--grey); }
+.ecard__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; }
+.ecard__price { font-weight: 700; font-size: 17px; }
+
+/* whole card clickable, heart stays separate */
+.ecard__link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.ecard__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ecard__heart { position: relative; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0; background: none; border: 0; }
+.ecard__heart:hover { color: #000; background: var(--lime); }
+.ecard__heart.is-saved { color: var(--ink); background: var(--lime); }
+.ecard__heart:disabled { opacity: .4; cursor: not-allowed; background: none; }
+
+.ecard.is-soldout .ecard__media :is(.ph, .ph-img) { filter: grayscale(1) brightness(.75); }
+.ecard.is-soldout .ecard__title, .ecard.is-soldout .ecard__price { color: var(--grey); }
+.ecard.is-soldout .ecard__price { text-decoration: line-through; }
+
+/* ---------- list row ---------- */
+.erow {
+  position: relative; display: grid; align-items: center; gap: 4px 14px; padding: 14px 12px;
+  grid-template-columns: 64px 1fr; grid-template-areas: 'date info' 'thumb info' 'tag price' 'cta cta';
+  border-bottom: var(--border); background: var(--paper); transition: background .1s;
+}
+.erow:hover { background: var(--lime); }
+.erow__date { grid-area: date; font-family: var(--font-mono); line-height: 1.05; }
+.erow__date strong { display: block; font-size: 20px; }
+.erow__date span { font-size: 17px; }
+.erow__thumb { grid-area: thumb; width: 64px; height: 56px; overflow: hidden; border: 1.5px solid var(--ink); }
+.erow__info { grid-area: info; }
+.erow__info h3 { font-size: 19px; line-height: 1.2; font-weight: 400; }
+.erow__info p { font-size: 13px; color: var(--grey); margin-top: 2px; }
+.erow:hover .erow__info p { color: var(--ink); }
+.erow__link::after { content: ''; position: absolute; inset: 0; }
+.erow__tag { grid-area: tag; justify-self: start; border: 1.5px solid var(--ink); padding: 2px 10px; font-size: 13px; text-transform: uppercase; background: var(--paper); }
+.erow__price { grid-area: price; justify-self: end; font-size: 20px; }
+.erow__cta { grid-area: cta; margin-top: 8px; }
+.erow__btn, .erow__sold {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 46px; padding: 0 18px;
+  font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: .04em; text-transform: uppercase;
+}
+.erow__btn { position: relative; z-index: 1; background: var(--ink); color: var(--paper); box-shadow: 5px 5px 0 var(--lime); }
+.erow:hover .erow__btn { box-shadow: 5px 5px 0 var(--paper); }
+.erow__btn:hover { transform: translate(-1px, -1px); }
+.erow__sold { background: var(--ink); color: #8d8d8d; }
+.erow.is-soldout:hover { background: var(--ash); }
+.erow.is-soldout .erow__thumb :is(.ph, .ph-img) { filter: grayscale(1) brightness(.7); }
+
+@media (min-width: 900px) {
+  .erow {
+    grid-template-columns: 110px 130px 1fr 130px 130px 190px; grid-template-areas: 'date thumb info tag price cta';
+    gap: 0 20px; padding: 14px 16px;
+  }
+  .erow__thumb { width: 130px; height: 84px; }
+  .erow__cta { margin-top: 0; }
+  .erow__price { justify-self: start; }
+  .erow__tag, .erow__price { padding-left: 20px; border-left: var(--border); height: 64px; display: flex; align-items: center; }
+  .erow__tag { border: 0; border-left: var(--border); background: none; }
+  .erow__tag::before { content: ''; }
+  .erow__date strong { font-size: 30px; }
+  .erow__date span { font-size: 24px; }
+  .erow__info h3 { font-size: 26px; }
+}

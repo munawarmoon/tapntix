@@ -1,0 +1,39 @@
+/* classes here start with "nf" (Not Found) */
+.nf { display: flex; flex-direction: column; min-height: calc(100vh - var(--nav-h) - 4px); }
+.nf__stage { flex: 1; display: grid; gap: 28px; align-items: center; padding-block: 36px 44px; }
+
+/* torn ticket pieces */
+.nf__art { position: relative; display: flex; justify-content: center; align-items: center; height: clamp(190px, 52vw, 420px); }
+.nf__piece {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: 31%; height: 100%; padding: 12px 6px; background: var(--ticket); color: var(--ink);
+  filter: drop-shadow(3px 5px 0 rgba(0,0,0,.18));
+  clip-path: polygon(4% 3%, 20% 0, 38% 4%, 58% 1%, 78% 4%, 97% 0, 100% 22%, 96% 46%, 100% 70%, 97% 100%, 74% 97%, 52% 100%, 30% 96%, 8% 100%, 0 78%, 4% 52%, 0 28%);
+}
+.nf__piece b { font-family: var(--font-display); font-weight: 700; font-size: clamp(5rem, 24vw, 15rem); line-height: .8; flex: 1; display: grid; place-items: center; }
+.nf__piece small { font-family: var(--font-display); font-weight: 700; font-size: clamp(.55rem, 1.8vw, 1.1rem); letter-spacing: .06em; }
+.nf__piece i { width: 80%; height: 14%; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px); }
+.nf__piece--l { transform: rotate(-5deg); margin-right: -3%; }
+.nf__piece--r { transform: rotate(6deg); margin-left: -3%; }
+.nf__piece--m { transform: rotate(-2deg) scale(1.06); z-index: 1; background: var(--lime); }
+.nf__piece--m b { text-shadow: 0 0 0 var(--ink); }
+.nf__piece--m::before { content: ''; position: absolute; inset: 14% 12%; border-block: 2px dashed rgba(0,0,0,.5); pointer-events: none; }
+
+.nf__title { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: .95; letter-spacing: -.03em; font-size: clamp(3.4rem, 17vw, 8.5rem); }
+.nf__mark { background: var(--lime); padding: 0 .1em; margin-left: -.05em; }
+.nf__text { margin-top: 20px; max-width: 30ch; font-size: clamp(1rem, 3.4vw, 1.25rem); line-height: 1.35; }
+.nf__code { margin-top: 18px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+
+.nf__search { display: flex; align-items: center; margin-top: 26px; border-bottom: var(--border); max-width: 640px; }
+.nf__search input { flex: 1; min-width: 0; padding: 12px 0; background: none; border: 0; outline: 0; font-size: 15px; }
+.nf__search input::placeholder { color: #6c6c6c; }
+.nf__search:focus-within { box-shadow: 0 4px 0 var(--lime); }
+.nf__search button { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; }
+.nf__search button:hover { background: var(--lime); }
+
+.nf__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
+
+@media (min-width: 900px) {
+  .nf__stage { grid-template-columns: 1.05fr 1fr; gap: 56px; padding-block: 56px; }
+  .nf__piece b { font-size: clamp(8rem, 15vw, 15rem); }
+}
