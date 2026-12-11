@@ -15,6 +15,18 @@ const PATHS = {
   calendar: <><rect x="3" y="5" width="18" height="16" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
   x: <path d="M6 6l12 12M18 6 6 18" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  lock: <><rect x="4" y="10" width="16" height="11" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v3" /></>,
+  check: <path d="M4 12.5 9.5 18 20 6" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
+  refresh: <><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 3v6h-6" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  alert: <><path d="M12 3 2 21h20z" /><path d="M12 10v5M12 18h.01" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
+  scissors: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12" /></>,
+  plusbox: <><rect x="3" y="3" width="18" height="18" /><path d="M12 8v8M8 12h8" /></>,
+  minusbox: <><rect x="3" y="3" width="18" height="18" /><path d="M8 12h8" /></>,
+  card: <><rect x="2" y="5" width="20" height="14" /><path d="M2 10h20M6 15h4" /></>,
 }
 
 export default function Icon({ name, size = 22, strokeWidth = 2, fill = 'none', className }) {

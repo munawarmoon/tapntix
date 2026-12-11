@@ -1,0 +1,23 @@
+.al { min-height: 100vh; background: var(--paper); }
+.al__bar { position: sticky; top: 0; z-index: 50; background: var(--ink); color: var(--paper); border-bottom: 4px solid var(--lime); }
+.al__in { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding-inline: var(--pad); max-width: 1680px; margin-inline: auto; }
+.al__logo { font-weight: 700; font-size: 22px; letter-spacing: .3em; }
+.al__logo span { color: var(--lime); }
+.al__tag { background: var(--lime); color: var(--ink); padding: 3px 10px; font-family: var(--font-display); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.al__nav { display: none; }
+.al__nav a, .al__soon { font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 0; border-bottom: 3px solid transparent; }
+.al__nav a:hover, .al__nav a.active { border-bottom-color: var(--lime); }
+.al__soon { color: #8f8f8f; cursor: not-allowed; }
+.al__new { display: none; margin-left: auto; align-items: center; gap: 6px; height: 40px; padding: 0 16px; background: var(--lime); color: var(--ink); border: 0; box-shadow: 4px 4px 0 var(--paper); font-family: var(--font-display); font-weight: 700; font-size: 14px; text-transform: uppercase; cursor: not-allowed; }
+.al__user { display: none; align-items: center; gap: 8px; padding-left: 18px; border-left: 2px solid var(--lime); font-family: var(--font-display); font-weight: 500; text-transform: uppercase; }
+.al__burger { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 1.5px solid var(--paper); color: var(--paper); }
+
+.al__nav.is-open { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px var(--pad) 18px; background: var(--ink); border-top: 1px solid #333; }
+.al__nav.is-open a, .al__nav.is-open .al__soon { font-size: 20px; padding: 12px 0; border-bottom: 1px solid #333; }
+
+@media (min-width: 1000px) {
+  .al__nav, .al__nav.is-open { position: static; display: flex; flex-direction: row; gap: 26px; margin-left: 24px; padding: 0; border: 0; background: none; }
+  .al__nav.is-open a, .al__nav.is-open .al__soon { font-size: 14px; padding: 6px 0; border-bottom: 3px solid transparent; }
+  .al__new, .al__user { display: inline-flex; }
+  .al__burger { display: none; }
+}

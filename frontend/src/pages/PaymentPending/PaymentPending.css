@@ -1,0 +1,90 @@
+/* classes here start with "pp" (Payment Pending) */
+.pp-banner { position: sticky; top: var(--cl-head); z-index: 30; background: var(--ink); color: var(--lime); padding: 10px var(--pad) 12px; border-bottom: 3px solid var(--lime); }
+.pp-banner p { max-width: var(--max); margin: 0 auto; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.pp-banner__track { max-width: var(--max); margin: 8px auto 0; height: 8px; border: 2px solid var(--lime); overflow: hidden; }
+.pp-banner__track i { display: block; height: 100%; width: 40%; background: var(--lime); animation: pp-slide 1.6s ease-in-out infinite; }
+.is-done .pp-banner { background: var(--lime); color: var(--ink); border-bottom-color: var(--ink); }
+.is-done .pp-banner__track { border-color: var(--ink); }
+.is-done .pp-banner__track i { background: var(--ink); animation: none; }
+@keyframes pp-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+.pp__head { display: grid; gap: 16px; padding-block: 28px 8px; }
+.pp-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.6rem, 16vw, 8.6rem); line-height: .88; letter-spacing: -.045em; text-transform: uppercase; animation: pp-in .6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pp-in { from { opacity: 0; transform: translateY(24px); } }
+.pp-dots i { font-style: normal; background: var(--lime); display: inline-block; width: .16em; height: .16em; margin-left: .08em; overflow: hidden; color: transparent; animation: pp-blink 1.2s infinite; }
+.pp-dots i:nth-child(2) { animation-delay: .2s; } .pp-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes pp-blink { 0%, 60%, 100% { opacity: 1; } 30% { opacity: .15; } }
+.pp-order { font-size: 13px; text-transform: uppercase; padding-left: 14px; border-left: 2px solid var(--ink); align-self: end; }
+
+/* ticket stack */
+.pp-stack { position: relative; padding-block: 56px 28px; }
+.pp-card { position: relative; background: var(--ticket); border: 1px solid #cfcdc4; box-shadow: 0 10px 22px rgba(0,0,0,.18); }
+.pp-card--ghost { position: absolute; left: var(--pad); right: var(--pad); top: 20px; height: 120px; }
+.pp-card--g1 { transform: rotate(-1.5deg) translateY(10px); }
+.pp-card--g2 { transform: rotate(1.8deg) translateY(2px); opacity: .8; }
+.pp-card--front { display: grid; overflow: hidden; animation: pp-drop .7s .15s cubic-bezier(.3,1.3,.5,1) both; }
+@keyframes pp-drop { from { opacity: 0; transform: translateY(-30px) rotate(-2deg); } }
+.pp-card--front::before, .pp-card--front::after { content: ''; position: absolute; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: var(--paper); border: 1px solid #cfcdc4; z-index: 2; }
+.pp-card--front::before { left: -14px; } .pp-card--front::after { right: -14px; }
+.pp-card__main { position: relative; padding: 20px 20px 22px 26px; }
+.pp-card h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 6vw, 3rem); line-height: 1; text-transform: uppercase; }
+.pp-card__meta { margin-top: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
+.pp-card__items { margin-top: 14px; font-size: 1.05rem; text-transform: uppercase; white-space: pre-wrap; }
+.pp-card__holder { margin-top: 14px; text-transform: uppercase; font-size: 14px; }
+.pp-stamp { display: inline-block; margin-top: 16px; padding: 4px 16px; border: 4px solid var(--ink); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 7vw, 2.6rem); text-transform: uppercase; letter-spacing: .02em; transform: rotate(-6deg); opacity: .85; animation: pp-slam .45s cubic-bezier(.3,1.6,.5,1) both; }
+.pp-stamp--ok { background: var(--lime); opacity: 1; }
+@keyframes pp-slam { from { transform: scale(2.4) rotate(-14deg); opacity: 0; } }
+.pp-card__stub { display: grid; justify-items: center; gap: 8px; padding: 18px; border-top: 2px dashed #8d8b82; }
+.pp-card__stub small { font-size: 11px; text-transform: uppercase; }
+.pp-qr { position: relative; display: grid; place-items: center; }
+.pp-qr svg { transition: filter .8s ease, opacity .8s; }
+.pp-qr svg.is-blur { filter: blur(5px); opacity: .8; }
+.pp-spinner { position: absolute; width: 38px; height: 38px; border-radius: 50%; border: 4px dotted var(--ink); background: var(--ticket); animation: pp-spin 1.2s linear infinite; }
+@keyframes pp-spin { to { transform: rotate(360deg); } }
+.pp-scan { position: absolute; left: 0; right: 0; height: 10px; z-index: 1; background: linear-gradient(transparent, rgba(215,255,0,.95), transparent); pointer-events: none; animation: pp-scan 2.4s ease-in-out infinite; }
+@keyframes pp-scan { 0% { top: -10px; } 50% { top: calc(100% - 4px); } 100% { top: -10px; } }
+
+/* progress */
+.pp-steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-block: 28px 20px; }
+.pp-steps__line { position: absolute; left: calc(var(--pad) + 12.5%); right: calc(var(--pad) + 12.5%); top: calc(28px + 18px); height: 4px; background: var(--ink); opacity: 1; }
+.pp-steps__line i { display: block; height: 100%; background: var(--lime); box-shadow: 0 0 0 1px var(--ink); transition: width .8s ease; }
+.pp-step { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.pp-step__box { display: grid; place-items: center; width: 38px; height: 38px; background: var(--paper); border: var(--border); }
+.pp-step.is-done .pp-step__box { background: var(--ink); color: var(--lime); animation: pp-pop .35s; }
+.pp-step.is-active .pp-step__box { background: var(--lime); }
+.pp-step__spin { width: 18px; height: 18px; border-radius: 50%; border: 3px dotted var(--ink); animation: pp-spin 1.2s linear infinite; }
+@keyframes pp-pop { from { transform: scale(.4); } }
+.pp-step b { font-weight: 400; font-size: 11px; text-transform: uppercase; line-height: 1.2; }
+.pp-step small { font-size: 10px; color: var(--grey); }
+
+.pp-info { display: grid; margin-top: 8px; }
+.pp-info section { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding-block: 16px; border-top: var(--border); }
+.pp-info section:last-child { border-bottom: var(--border); }
+.pp-info span { font-family: var(--font-display); font-weight: 300; font-size: 2.4rem; line-height: 1; }
+.pp-info h3 { font-size: 1rem; text-transform: uppercase; font-weight: 700; }
+.pp-info p { margin-top: 4px; max-width: 62ch; font-size: 14px; }
+
+.pp-actions { display: grid; gap: 14px; padding-top: 26px; }
+.pp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 0 20px; background: var(--paper); border: var(--border); font-size: 1.1rem; text-transform: uppercase; transition: background .12s, transform .12s, box-shadow .12s; }
+.pp-btn:hover { background: var(--ink); color: var(--paper); }
+.pp-btn--hot { background: var(--lime); box-shadow: var(--shadow-ink); animation: pp-hot 1.4s ease-in-out 3; }
+.pp-btn--hot:hover { background: var(--ink); color: var(--lime); }
+@keyframes pp-hot { 50% { transform: translate(-3px, -3px); } }
+.is-spinning { animation: pp-spin .7s linear; }
+.pp-checked { margin-top: 12px; text-align: center; font-size: 12px; color: var(--grey); }
+
+.pp-see { margin-top: 36px; padding: 28px var(--pad) 32px; background: var(--ink); text-align: center; overflow: hidden; }
+.pp-see__big { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 10vw, 6.4rem); line-height: .95; letter-spacing: -.01em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px var(--lime); }
+.pp-see__cd { margin-top: 18px; font-size: clamp(1rem, 4.4vw, 1.9rem); color: var(--lime); text-transform: uppercase; letter-spacing: .08em; }
+
+@media (min-width: 900px) {
+  .pp__head { grid-template-columns: 1fr auto; align-items: end; }
+  .pp-stack { max-width: 1000px; }
+  .pp-card--front { grid-template-columns: 1fr 240px; }
+  .pp-card__stub { border-top: 0; border-left: 2px dashed #8d8b82; }
+  .pp-steps { max-width: 1000px; }
+  .pp-step b { font-size: 14px; } .pp-step small { font-size: 12px; }
+  .pp-info { grid-template-columns: repeat(3, 1fr); gap: 0 28px; }
+  .pp-info section { border-bottom: var(--border); }
+  .pp-actions { grid-template-columns: 1fr 1fr; }
+}
