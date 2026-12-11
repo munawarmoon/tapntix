@@ -22,6 +22,10 @@ import NewEvent from './pages/admin/NewEvent/NewEvent.jsx'
 import Users from './pages/admin/Users/Users.jsx'
 import CheckInHub from './pages/admin/CheckIn/CheckInHub.jsx'
 import Settings from './pages/admin/Settings/Settings.jsx'
+import About from './pages/Info/About.jsx'
+import Contact from './pages/Info/Contact.jsx'
+import FAQ from './pages/Info/FAQ.jsx'
+import Terms from './pages/Info/Terms.jsx'
 import NotFound from './pages/NotFound/NotFound.jsx'
 
 export default function App() {
@@ -32,6 +36,10 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="events" element={<AllEvents />} />
         <Route path="events/:slug" element={<EventDetails />} />
+        <Route path="about" element={<About />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="faq" element={<FAQ />} />
+        <Route path="terms" element={<Terms />} />
         <Route element={<RequireAuth />}>
           <Route path="my-tickets" element={<MyTickets />} />
         </Route>

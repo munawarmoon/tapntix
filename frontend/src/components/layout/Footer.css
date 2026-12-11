@@ -43,3 +43,8 @@
   .footer__cols { grid-template-columns: 1fr 1fr 1.5fr auto; gap: 40px; }
   .footer__news { grid-column: auto; }
 }
+
+.footer__social a svg { width: 22px; height: 22px; }
+
+/* keep the icon row and the payment badges on one straight line */
+.footer__social li + li, .footer__pay li + li { margin-top: 0; }

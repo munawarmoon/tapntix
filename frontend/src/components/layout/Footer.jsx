@@ -1,6 +1,15 @@
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon.jsx'
+import SocialIcon from '../ui/SocialIcon.jsx'
 import './Footer.css'
+
+// TODO: replace these with the real TAPNTIX profile links when they exist.
+const SOCIALS = [
+  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/' },
+  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/' },
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/' },
+  { id: 'x', label: 'X (Twitter)', href: 'https://x.com/' },
+]
 
 export default function Footer() {
   return (
@@ -23,10 +32,10 @@ export default function Footer() {
           <nav aria-label="Company">
             <h2>Company</h2>
             <ul>
-              <li><a href="#about">About us</a></li>
-              <li><a href="#contact">Contact</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="#terms">Terms &amp; conditions</a></li>
+              <li><Link to="/about">About us</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/faq">FAQ</Link></li>
+              <li><Link to="/terms">Terms &amp; conditions</Link></li>
             </ul>
           </nav>
 
@@ -45,8 +54,12 @@ export default function Footer() {
           <div className="footer__social">
             <h2>Follow us</h2>
             <ul>
-              {['YT', 'FB', 'IG', 'X'].map((s) => (
-                <li key={s}><a href="#social" aria-label={s}>{s}</a></li>
+              {SOCIALS.map((s) => (
+                <li key={s.id}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (opens in a new tab)`} title={s.label}>
+                    <SocialIcon name={s.id} size={22} />
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
