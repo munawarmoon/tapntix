@@ -57,3 +57,8 @@ button { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* Consistent press-in feedback for the shared CTA variants. */
+.btn--outline { box-shadow: 5px 5px 0 var(--ink); }
+.btn--outline:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.btn:focus-visible { outline-offset: 5px; }

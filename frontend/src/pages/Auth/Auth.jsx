@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import Icon from "../../components/ui/Icon.jsx";
 import Placeholder from "../../components/ui/Placeholder.jsx";
-import Marquee from "../../components/layout/Marquee.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { isEmail, isName, isPassword, isPhone } from "../../utils/validate.js";
 import "./Auth.css";
@@ -13,21 +12,18 @@ const COPY = {
     l2: "Pass.",
     sub: "Log in to see your tickets, or create an account in 30 seconds.",
     stub: "TPX • Member pass • 2026",
-    ticks: ["Tap in", "Book fast", "Go"],
   },
   register: {
     l1: "Get your",
     l2: "Pass.",
     sub: "One account for every concert, match and show. Takes about 30 seconds.",
     stub: "TPX • Member pass • 2026",
-    ticks: ["Tap in", "Book fast", "Go"],
   },
   admin: {
     l1: "Backstage",
     l2: "Pass.",
     sub: "Staff only. Sign in to manage events, bookings and the gate.",
     stub: "TPX • Staff pass • 2026",
-    ticks: ["Staff only", "Scan", "Check", "Go"],
   },
 };
 
@@ -345,7 +341,6 @@ export default function Auth({ mode = "login" }) {
           </div>
         </section>
       </div>
-      <Marquee dot={false} items={copy.ticks} speed={22} />
     </>
   );
 }

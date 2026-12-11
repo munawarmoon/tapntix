@@ -6,3 +6,9 @@
 .aul__back { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; text-transform: uppercase; }
 .aul__back:hover { color: var(--lime); }
 .flip { transform: scaleX(-1); }
+
+@media (min-width: 960px) {
+  .aul { height: 100svh; min-height: 0; overflow: hidden; }
+  .aul > main { min-height: 0; overflow: hidden; }
+  .aul__bar { flex: none; margin-top: 10px; height: 52px; }
+}
