@@ -1,0 +1,121 @@
+/* classes here start with "st" (Settings) */
+.st-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+  align-items: start;
+}
+.st-body {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+}
+.st-field label {
+  display: block;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.st-field > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid var(--ink);
+}
+.st-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  font-size: 1.1rem;
+}
+.st-field > div:focus-within {
+  box-shadow: 0 4px 0 var(--lime);
+}
+.st-field span {
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.st-field small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.st-field p,
+.st-err {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b00018;
+}
+.st-field.has-error > div {
+  border-bottom-color: #c4001a;
+}
+.st-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+  text-transform: uppercase;
+  font-size: 14px;
+  cursor: pointer;
+}
+.st-toggle small {
+  display: block;
+  text-transform: none;
+  font-size: 12px;
+  color: var(--grey);
+}
+.st-toggle input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.st-toggle i {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--ink);
+  transition: background 0.15s;
+}
+.st-toggle i::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.st-toggle input:checked + i {
+  background: var(--lime);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.st-toggle input:checked + i::after {
+  transform: translateX(24px);
+  background: var(--ink);
+}
+.st-toggle:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (min-width: 900px) {
+  .st-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .st-grid > :last-child {
+    grid-column: 2;
+  }
+}

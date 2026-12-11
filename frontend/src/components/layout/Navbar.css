@@ -72,3 +72,18 @@
   .nav__search kbd { display: none; }
   .nav__links { gap: 18px; }
 }
+
+/* ---- auth additions ---- */
+a.nav__signin { align-items: center; justify-content: center; }
+.nav__signin--panel { display: flex; align-items: center; justify-content: center; border: 0; }
+.nav__user { position: relative; display: none; }
+.nav__chip { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 4px; background: none; border: 1.5px solid var(--paper); color: var(--paper); font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.nav__chip:hover { border-color: var(--lime); }
+.nav__avatar { display: grid; place-items: center; width: 30px; height: 30px; background: var(--lime); color: var(--ink); font-weight: 700; }
+.nav__menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--lime); animation: nav-drop .15s ease-out; }
+.nav__menu a, .nav__menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; background: none; border: 0; text-align: left; font-family: var(--font-display); font-weight: 500; font-size: 14px; text-transform: uppercase; }
+.nav__menu li + li { border-top: 1px solid #ddd; }
+.nav__menu a:hover, .nav__menu button:hover { background: var(--lime); }
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-6px); } }
+@media (min-width: 960px) { .nav__user { display: block; } }
+@media (min-width: 960px) and (max-width: 1180px) { .nav__chip b { display: none; } }

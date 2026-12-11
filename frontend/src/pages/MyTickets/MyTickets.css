@@ -1,0 +1,386 @@
+/* classes here start with "mt" (My Tickets) */
+.mt {
+  padding-block: 28px 56px;
+}
+.mt__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 11vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.mt__title span {
+  font-size: 0.38em;
+  vertical-align: 0.6em;
+  margin-left: 0.15em;
+}
+
+.mt__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+}
+.mt__tabs [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mt__tabs button {
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.mt__tabs [role="group"] button:hover:not(.is-on) {
+  background: var(--lime);
+}
+.mt__tabs .is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mt__tabs .mt__history {
+  padding: 0 0 2px;
+  min-height: 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+}
+.mt__tabs .mt__history:hover {
+  background: var(--lime);
+}
+
+.mt-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 22px;
+  padding: 18px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  animation: mt-in 0.5s both;
+}
+.mt-next small {
+  color: var(--lime);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.mt-next h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 6vw, 2.6rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.mt-next p {
+  color: var(--lime);
+  text-transform: uppercase;
+  font-size: clamp(0.95rem, 3.6vw, 1.3rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.mt__sub {
+  margin: 36px 0 14px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  text-transform: uppercase;
+}
+.mt-list {
+  display: grid;
+  gap: 18px;
+}
+.mt-list__item {
+  animation: mt-in 0.5s calc(var(--i) * 90ms) cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
+}
+@keyframes mt-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.mt-ticket {
+  position: relative;
+  display: grid;
+  background: var(--ticket);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mt-ticket::before {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.mt-ticket::before {
+  left: -14px;
+  top: 50%;
+  margin-top: -13px;
+}
+.mt-ticket__main {
+  padding: 18px 20px 16px 26px;
+}
+.mt-ticket__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.mt-ticket h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 6vw, 2.3rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.mt-badge {
+  padding: 5px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+.mt-badge--valid {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.mt-badge--transferred {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mt-ticket__meta {
+  margin-top: 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.mt-ticket__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.mt-tier {
+  padding: 2px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+.mt-ticket__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.mt-ticket__btns button {
+  min-height: 40px;
+  padding: 0 14px;
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.mt-ticket__btns button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--lime);
+}
+.mt-ticket__stub {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 18px 16px;
+  border-top: 2px dashed var(--ink);
+}
+.mt-ticket__stub small {
+  font-size: 12px;
+}
+.mt-ticket.is-fresh {
+  box-shadow: 6px 6px 0 var(--lime);
+}
+.mt-ticket.is-fresh .mt-badge--valid::after {
+  content: " • new";
+}
+
+.mt-ticket.is-dead {
+  background: #f3f3f1;
+  border-color: #bdbdbd;
+  color: #9b9b9b;
+}
+.mt-ticket.is-dead::before {
+  border-color: #bdbdbd;
+}
+.mt-ticket.is-dead .mt-ticket__stub {
+  border-color: #bdbdbd;
+}
+.mt-ticket.is-dead .mt-ticket__stub svg {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+.mt-ticket.is-dead .mt-badge,
+.mt-ticket.is-dead .mt-tier,
+.mt-ticket.is-dead button {
+  border-color: #bdbdbd;
+}
+.mt-ticket.is-dead button {
+  cursor: not-allowed;
+}
+
+.mt-saved {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+}
+.mt-empty {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 28px;
+  border: 2px dashed var(--ink);
+}
+.mt-empty p {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.mt-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 40px;
+  padding: 18px 22px;
+  border: 2px dashed var(--ink);
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 14px;
+  transition: background 0.12s;
+}
+.mt-hint span {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+}
+.mt-hint b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+.mt-hint:hover {
+  background: var(--lime);
+}
+
+.mt-dialog {
+  width: min(92vw, 420px);
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--lime);
+}
+.mt-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+.mt-dialog[open] {
+  animation: mt-pop 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes mt-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+.mt-dialog__in {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 22px 22px;
+  text-align: center;
+}
+.mt-dialog h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.7rem;
+  text-transform: uppercase;
+  line-height: 1.05;
+  padding-inline: 24px;
+}
+.mt-dialog p {
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.mt-dialog__qr {
+  padding: 14px;
+  background: var(--ticket);
+  border: 2px solid var(--ink);
+}
+.mt-dialog__qr svg {
+  width: min(64vw, 260px);
+  height: auto;
+}
+.mt-dialog code {
+  font-family: inherit;
+  font-weight: 700;
+}
+.mt-dialog small {
+  font-size: 12px;
+  color: var(--grey);
+}
+.mt-dialog__x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 0;
+}
+.mt-dialog__x:hover {
+  background: var(--lime);
+}
+
+@media (min-width: 640px) {
+  .mt-saved {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .mt-ticket {
+    grid-template-columns: 1fr 210px;
+  }
+  .mt-ticket__stub {
+    border-top: 0;
+    border-left: 2px dashed var(--ink);
+    padding-block: 18px;
+  }
+  .mt-saved {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
